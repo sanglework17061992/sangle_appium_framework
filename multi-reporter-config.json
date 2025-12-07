@@ -1,0 +1,13 @@
+{
+  "reporterOptions": {
+    "reportDir": "./mochawesome-report",
+    "reportFilename": "mochawesome.html",
+    "reportTitle": "Appium Test Report",
+    "reportPageTitle": "Appium Test Results",
+    "alwaysReport": true,
+    "overwrite": false,
+    "html": true,
+    "json": true,
+    "quiet": true
+  }
+}

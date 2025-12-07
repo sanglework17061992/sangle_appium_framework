@@ -1,0 +1,36 @@
+{
+  "compilerOptions": {
+    "target": "ES2021",
+    "lib": ["ES2021"],
+    "module": "CommonJS",
+    "moduleResolution": "node",
+    "baseUrl": "src",
+    "outDir": "dist",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "paths": {
+      "@config/*": ["config/*"],
+      "@enums": ["types/Enums"],
+      "@configTypes": ["types/ConfigTypes"],
+      "@deviceTypes": ["types/DeviceTypes"],
+      "@types/*": ["types/*"],
+      "@core/*": ["core/*"],
+      "@driver/*": ["driver/*"],
+      "@device/*": ["device/*"],
+      "@utils/*": ["utils/*"],
+      "@assertion/*": ["assertion/*"],
+      "@base/*": ["base/*"],
+      "@reporting/*": ["reporting/*"],
+      "@pages/*": ["pages/*"],
+      "@tests/*": ["tests/*"],
+      "@errors": ["errors/SanError"]
+    }
+  },
+  "include": ["src/**/*"],
+  "exclude": ["node_modules", "dist", "tests"],
+  "ts-node": {
+    "require": ["tsconfig-paths/register"]
+  }
+}
