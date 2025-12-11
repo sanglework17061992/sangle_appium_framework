@@ -42,6 +42,7 @@ export class SonosPage extends BasePage {
   // Element Locators - Android System Permission Dialog
   // ===========================================
   
+  public readonly permissionDialog = SanElement.xpath('//android.widget.TextView[@resource-id="com.android.permissioncontroller:id/permission_message"]');
   public readonly allowPermissionButton = SanElement.xpath('//android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_button"]');
   public readonly allowForegroundButton = SanElement.xpath('//android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_foreground_only_button"]');
   public readonly allowOneTimeButton = SanElement.xpath('//android.widget.Button[@resource-id="com.android.permissioncontroller:id/permission_allow_one_time_button"]');
