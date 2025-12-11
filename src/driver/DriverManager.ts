@@ -43,6 +43,13 @@ export class DriverManager {
       platformName: device.platform === PlatformType.ANDROID ? 'Android' : 'iOS',
       'appium:automationName': device.automationName || AUTOMATION_NAMES[device.platform.toUpperCase() as keyof typeof AUTOMATION_NAMES],
       'appium:deviceName': device.name,
+      'appium:newCommandTimeout': 300,
+      'appium:autoGrantPermissions': true,
+      'appium:noReset': true,
+      'appium:dontStopAppOnReset': true,
+      'appium:autoLaunch': true,
+      'appium:uiautomator2ServerLaunchTimeout': 60000,
+      'appium:uiautomator2ServerInstallTimeout': 60000,
     };
 
     if (device.udid) {

@@ -2,7 +2,7 @@ import { configLoader } from '@config/ConfigLoader';
 import { defaultDriverManager } from '@driver/DriverManager';
 import { logger } from '@utils/Logger';
 import { TIMING } from '@config/Constants';
-import { SanError, ErrorType } from '@errors';
+import { SanError, ErrorType } from '../../errors/SanError';
 import { TimeUtils } from '@utils/TimeUtils';
 
 /**
@@ -97,9 +97,25 @@ export class SanElement {
         let element;
         if (this.parentElement) {
           const parentElement = await this.parentElement.findElement(options);
-          element = await parentElement.$(this.locator.using, this.locator.value);
+          if (this.locator.using === 'xpath') {
+            element = await parentElement.$(this.locator.value);
+          } else if (this.locator.using === 'accessibility id') {
+            element = await parentElement.$(`~${this.locator.value}`);
+          } else if (this.locator.using === 'id') {
+            element = await parentElement.$(`id=${this.locator.value}`);
+          } else {
+            element = await parentElement.$(this.locator.value);
+          }
         } else {
-          element = await this.driver.$(this.locator.using, this.locator.value);
+          if (this.locator.using === 'xpath') {
+            element = await this.driver.$(this.locator.value);
+          } else if (this.locator.using === 'accessibility id') {
+            element = await this.driver.$(`~${this.locator.value}`);
+          } else if (this.locator.using === 'id') {
+            element = await this.driver.$(`id=${this.locator.value}`);
+          } else {
+            element = await this.driver.$(this.locator.value);
+          }
         }
 
         if (element) {
